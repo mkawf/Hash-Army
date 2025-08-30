@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #0A0914;
+    --card-bg: rgba(33, 31, 54, 0.25);
+    --border-color: rgba(137, 124, 255, 0.2);
+    --accent-cyan: #50d2ff;
+    --accent-green: #51faaa;
+    --accent-purple: #897cff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: #f0f0f5;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(137, 124, 255, 0.1), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(80, 210, 255, 0.1), transparent 35%);
+    scroll-behavior: smooth;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* RTL Support */
+html.rtl { 
+    direction: rtl; 
+}
+html.rtl .timeline-item ul {
+    padding-right: 1.25rem; /* Add padding for list marker */
+    padding-left: 0;
+}
+html.rtl .timeline-item .timeline-content ul {
+    text-align: right;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+}
+
+.btn-primary {
+    background-color: var(--accent-green);
+    color: var(--bg-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px rgba(81, 250, 170, 0.4);
+    animation: pulse-glow 2.5s infinite ease-in-out;
+}
+.btn-primary:hover { 
+    transform: scale(1.05); 
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+}
+.btn-secondary:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+
+.form-tab.active { 
+    background-color: var(--accent-purple); 
+    color: white; 
+}
+.form-tab { 
+    background-color: rgba(0,0,0,0.3); 
+}
+
+/* Fade-in Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 150%);
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: white;
+    z-index: 1000;
+    transition: transform 0.5s ease-in-out;
+    font-size: 0.9rem;
+}
+.toast.show { 
+    transform: translate(-50%, 0); 
+}
+.toast.success { 
+    background-color: #28a745; 
+}
+.toast.error { 
+    background-color: #dc3545; 
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(81, 250, 170, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(81, 250, 170, 0.7); }
+}
+
+/* Electric Background Effect */
+#electric-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lightning-fork {
+    position: absolute;
+    width: 2px;
+    height: 150px; /* will be randomized */
+    background: linear-gradient(to bottom, transparent, rgba(80, 210, 255, 0.5), transparent);
+    opacity: 0;
+    animation: flicker 3s infinite;
+    box-shadow: 0 0 10px rgba(80, 210, 255, 0.5);
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 0; }
+    5%, 15% { opacity: 1; }
+    10%, 20% { opacity: 0; }
+    25%, 35% { opacity: 0.8; }
+    40% { opacity: 0; }
+}
+
+/* ---- Final Roadmap Styles for Alternating Layout ---- */
+#roadmap-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Central vertical line, hidden on mobile */
+#roadmap-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: var(--border-color);
+    display: none; /* Hidden on mobile */
+}
+
+.timeline-item {
+    display: flex;
+    position: relative;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Containers for content, dot, and spacer */
+.timeline-content-container, .timeline-spacer {
+    flex-basis: 50%;
+    padding: 0 2rem;
+}
+.timeline-dot-container {
+    flex-shrink: 0;
+}
+.timeline-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #177a8f;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid var(--bg-color);
+}
+.timeline-content {
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+.timeline-content ul {
+    text-align: left;
+}
+html.rtl .timeline-content ul {
+    text-align: right;
+}
+
+/* Mobile Layout: Stack everything in a single column */
+@media (max-width: 767px) {
+    .timeline-item, .timeline-item.md\:justify-end {
+        flex-direction: column;
+    }
+    .timeline-dot-container {
+        display: none; /* Hide the central dot on mobile */
+    }
+    .timeline-content-container, .timeline-spacer {
+        flex-basis: 100%;
+        padding: 0;
+    }
+    /* Hide spacers on mobile */
+    .timeline-spacer {
+        display: none;
+    }
+}
+
+/* Desktop Layout */
+@media (min-width: 768px) {
+    #roadmap-container::before {
+        display: block; /* Show the central line */
+    }
+    .timeline-content-container.left {
+        text-align: right;
+    }
+    .timeline-content-container.right {
+        text-align: left;
+    }
+}
